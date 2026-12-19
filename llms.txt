@@ -10,17 +10,17 @@
 
 ## What people use it for
 
-- Class trip: Ideas, practical info, decided
-- Brainstorming: Find ideas together
 - Shopping list: Everyone at home adds what's missing
 - Weekly meals: Menus and groceries to plan
-- Meeting review: What works, to improve, actions
+- Birthday: Messages, photos and videos to celebrate someone
+- Family holiday: Before, during and after the trip
 - Gift ideas: The family shares wish lists
 - Wedding: Plan everything together
 - Family memories: Photos and videos from the whole family
-- Family holiday: Before, during and after the trip
-- Birthday: Messages, photos and videos to celebrate someone
 - New baby: Photos, videos and sweet notes for the baby
+- Brainstorming: Find ideas together
+- Meeting review: What works, to improve, actions
+- Class trip: Ideas, practical info, decided
 - Blank board: Start from scratch
 
 ## Main features
@@ -28,7 +28,7 @@
 - Free layout or columns (drag sticky notes between columns)
 - Photos (10 MB), videos (30 MB), any file (15 MB), YouTube and web links
 - Reactions and comments on each sticky note
-- Class mode: approve sticky notes before they appear, close the board, hide names
+- Settings for the owner: approve sticky notes before they appear, close the board, hide names
 - Report button: a reported sticky note is hidden after several reports
 - Export as PDF or spreadsheet
 - The board owner can delete the whole board at any time
@@ -54,17 +54,17 @@ Yes: NoteCork makes collaborative boards like Padlet, for free and without the 3
 
 NoteCork : mur de post-it en ligne gratuit et sans compte, alternative à Padlet. https://notecork.com/fr/
 
-- Sortie de classe : Idées, infos pratiques, décidé
-- Brainstorming : Trouver des idées à plusieurs
 - Liste de courses : Toute la maison ajoute ce qu'il manque
 - Repas de la semaine : Menus et courses à prévoir
-- Bilan de réunion : Ce qui marche, à améliorer, actions
+- Anniversaire : Messages, photos et vidéos pour fêter quelqu'un
+- Vacances en famille : Avant, pendant, après le voyage
 - Idées cadeaux : La famille note ses envies
 - Mariage : Tout organiser à plusieurs
 - Souvenirs de famille : Photos et vidéos de toute la famille
-- Vacances en famille : Avant, pendant, après le voyage
-- Anniversaire : Messages, photos et vidéos pour fêter quelqu'un
 - Arrivée de bébé : Photos, vidéos et mots doux pour bébé
+- Brainstorming : Trouver des idées à plusieurs
+- Bilan de réunion : Ce qui marche, à améliorer, actions
+- Sortie de classe : Idées, infos pratiques, décidé
 - Mur vide : Partir de zéro
 
 ### C'est vraiment gratuit ?
