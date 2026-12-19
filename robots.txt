@@ -2,6 +2,10 @@ User-agent: *
 Allow: /
 Disallow: /board/
 Disallow: /fr/board/
+Disallow: /es/board/
+Disallow: /de/board/
+Disallow: /it/board/
+Disallow: /pt/board/
 
 # IA : bienvenue (OpenAI, Anthropic, Google, Perplexity, Microsoft...)
 User-agent: GPTBot

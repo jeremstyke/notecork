@@ -50,6 +50,14 @@ Photos (10 MB), videos (30 MB) and any file (15 MB), plus YouTube or web links.
 ### Is it a Padlet alternative?
 Yes: NoteCork makes collaborative boards like Padlet, for free and without the 3-board limit.
 
+## Other languages
+
+- Français: https://notecork.com/fr/
+- Español: https://notecork.com/es/
+- Deutsch: https://notecork.com/de/
+- Italiano: https://notecork.com/it/
+- Português: https://notecork.com/pt/
+
 ## Version française
 
 NoteCork : mur de post-it en ligne gratuit et sans compte, alternative à Padlet. https://notecork.com/fr/
