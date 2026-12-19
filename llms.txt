@@ -26,7 +26,7 @@
 ## Main features
 
 - Free layout or columns (drag sticky notes between columns)
-- Photos (10 MB), any file (15 MB), YouTube and web links (video uploads coming soon)
+- Photos (10 MB), videos up to 3 minutes (compressed automatically), any file (15 MB), YouTube and web links
 - Reactions and comments on each sticky note
 - Settings for the owner: approve sticky notes before they appear, close the board, hide names
 - Report button: a reported sticky note is hidden after several reports
@@ -45,7 +45,7 @@ It is kept on this device and you can get its link by email. To find it on all y
 Only people who have the link. Boards are not listed publicly.
 
 ### What files can I add?
-Photos (10 MB) and any file (15 MB), plus YouTube or web links. Video uploads are coming soon: for now, paste a YouTube link.
+Photos (10 MB), videos up to 3 minutes (compressed automatically, 20 per board) and any file (15 MB), plus YouTube or web links.
 
 ### Is it a Padlet alternative?
 Yes: NoteCork makes collaborative boards like Padlet, for free and without the 3-board limit.
@@ -98,7 +98,7 @@ Il est gardé sur cet appareil et vous pouvez recevoir son lien par e-mail. Pour
 Seules les personnes qui ont le lien. Le mur n'est pas listé publiquement.
 
 ### Quels fichiers peut-on ajouter ?
-Des photos (10 Mo) et tous types de fichiers (15 Mo), ainsi que des liens YouTube ou web. L'envoi de vidéos arrive bientôt : en attendant, collez un lien YouTube.
+Des photos (10 Mo), des vidéos jusqu'à 3 minutes (compressées automatiquement, 20 par mur) et tous types de fichiers (15 Mo), ainsi que des liens YouTube ou web.
 
 ### Est-ce une alternative à Padlet ?
 Oui : NoteCork fait des murs collaboratifs comme Padlet, gratuitement et sans limite de 3 murs.
