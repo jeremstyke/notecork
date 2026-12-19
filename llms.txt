@@ -10,7 +10,7 @@
 
 ## What people use it for
 
-- Shopping list: Everyone at home adds what's missing
+- Shopping list: Everyone at home adds what's missing, tick it off in store
 - Weekly meals: Menus and groceries to plan
 - Birthday: Messages, photos and videos to celebrate someone
 - Family holiday: Before, during and after the trip
@@ -54,7 +54,7 @@ Yes: NoteCork makes collaborative boards like Padlet, for free and without the 3
 
 NoteCork : mur de post-it en ligne gratuit et sans compte, alternative à Padlet. https://notecork.com/fr/
 
-- Liste de courses : Toute la maison ajoute ce qu'il manque
+- Liste de courses : Toute la maison ajoute ce qu'il manque, on coche en magasin
 - Repas de la semaine : Menus et courses à prévoir
 - Anniversaire : Messages, photos et vidéos pour fêter quelqu'un
 - Vacances en famille : Avant, pendant, après le voyage
