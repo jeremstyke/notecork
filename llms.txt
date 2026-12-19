@@ -32,7 +32,8 @@
 ## Main features
 
 - Free layout or columns (drag sticky notes between columns)
-- Photos (10 MB), videos up to 3 minutes (compressed automatically), any file (15 MB), YouTube and web links
+- Photos (10 MB), any file (15 MB), YouTube and web links, free
+- Videos up to 3 minutes with Premium ($4.99 one time per board)
 - Reactions and comments on each sticky note
 - Settings for the owner: approve sticky notes before they appear, close the board, hide names
 - Report button: a reported sticky note is hidden after several reports
@@ -42,7 +43,7 @@
 ## FAQ
 
 ### Is it really free?
-Yes. Creating a board, inviting people and adding sticky notes is free, with no account and no limit on the number of boards.
+Yes. Creating a board, inviting people and adding notes and photos is free, with no account and no limit on the number of boards. Only videos need Premium ($4.99 one time per board).
 
 ### How do I find my board again?
 It is kept on this device and you can get its link by email. To find it on all your devices, sign in with a simple code sent by email, no password.
@@ -51,7 +52,7 @@ It is kept on this device and you can get its link by email. To find it on all y
 Only people who have the link. Boards are not listed publicly.
 
 ### What files can I add?
-Photos (10 MB), videos up to 3 minutes (compressed automatically, 20 per board) and any file (15 MB), plus YouTube or web links.
+Photos (10 MB), any file (15 MB) and YouTube or web links, free and unlimited. Videos (up to 3 minutes, compressed automatically) are for Premium boards: $4.99 one time per board.
 
 ### Is it a Padlet alternative?
 Yes: NoteCork makes collaborative boards like Padlet, for free and without the 3-board limit.
@@ -101,7 +102,7 @@ NoteCork : mur de post-it en ligne gratuit et sans compte, alternative à Padlet
 - Mur vide : Partir de zéro
 
 ### C'est vraiment gratuit ?
-Oui. Créer un mur, inviter les participants et ajouter des post-it est gratuit, sans compte et sans limite de nombre de murs.
+Oui. Créer un mur, inviter les participants et ajouter des textes et des photos est gratuit, sans compte et sans limite de nombre de murs. Seules les vidéos demandent le Premium (4,99 € une seule fois par mur).
 
 ### Comment retrouver mon mur ?
 Il est gardé sur cet appareil et vous pouvez recevoir son lien par e-mail. Pour le retrouver sur tous vos appareils, connectez-vous avec un simple code reçu par e-mail, sans mot de passe.
@@ -110,7 +111,7 @@ Il est gardé sur cet appareil et vous pouvez recevoir son lien par e-mail. Pour
 Seules les personnes qui ont le lien. Le mur n'est pas listé publiquement.
 
 ### Quels fichiers peut-on ajouter ?
-Des photos (10 Mo), des vidéos jusqu'à 3 minutes (compressées automatiquement, 20 par mur) et tous types de fichiers (15 Mo), ainsi que des liens YouTube ou web.
+Des photos (10 Mo), tous types de fichiers (15 Mo) et des liens YouTube ou web, gratuitement et sans limite. Les vidéos (jusqu'à 3 minutes, compressées automatiquement) sont réservées aux murs Premium : 4,99 € une seule fois par mur.
 
 ### Est-ce une alternative à Padlet ?
 Oui : NoteCork fait des murs collaboratifs comme Padlet, gratuitement et sans limite de 3 murs.
