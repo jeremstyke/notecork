@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /board/
+Disallow: /fr/board/
+Sitemap: https://notecork.com/sitemap.xml
