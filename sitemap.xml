@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://notecork.com/</loc><lastmod>2026-12-19</lastmod></url>
-<url><loc>https://notecork.com/fr/</loc><lastmod>2026-12-19</lastmod></url>
-<url><loc>https://notecork.com/privacy/</loc><lastmod>2026-12-19</lastmod></url>
-<url><loc>https://notecork.com/fr/confidentialite/</loc><lastmod>2026-12-19</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<url><loc>https://notecork.com/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://notecork.com/"/><xhtml:link rel="alternate" hreflang="fr" href="https://notecork.com/fr/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://notecork.com/"/>
+<image:image><image:loc>https://notecork.com/assets/og-en.png</image:loc></image:image></url>
+<url><loc>https://notecork.com/fr/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://notecork.com/"/><xhtml:link rel="alternate" hreflang="fr" href="https://notecork.com/fr/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://notecork.com/"/>
+<image:image><image:loc>https://notecork.com/assets/og-fr.png</image:loc></image:image></url>
+<url><loc>https://notecork.com/privacy/</loc><lastmod>2026-12-19</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://notecork.com/privacy/"/><xhtml:link rel="alternate" hreflang="fr" href="https://notecork.com/fr/confidentialite/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://notecork.com/privacy/"/></url>
+<url><loc>https://notecork.com/fr/confidentialite/</loc><lastmod>2026-12-19</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://notecork.com/privacy/"/><xhtml:link rel="alternate" hreflang="fr" href="https://notecork.com/fr/confidentialite/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://notecork.com/privacy/"/></url>
 </urlset>
