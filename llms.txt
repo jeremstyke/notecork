@@ -1,39 +1,27 @@
 # NoteCork
 
-> NoteCork is a free online sticky note board (a Padlet alternative). Create a board in one click, with no account, share the link, and everyone adds text, photos, videos, files and YouTube links. Everyone sees the board update live. Available in English and French.
+> NoteCork is a free digital wedding guestbook. The couple creates a guestbook in one click, with no account, prints the QR code for the tables, and guests leave a message, their photos and videos from their phone, with no app. Available in English, French, Spanish, German, Italian and Portuguese.
 
 - Website: https://notecork.com/
 - French version: https://notecork.com/fr/
-- Price: free. No account needed to create or join a board. Optional sign-in with a 6-digit code sent by email (no password) to find your boards on every device.
+- Price: free (messages and photos). Optional Wedding plan $14.99 one time. No account needed to create or join a board. Optional sign-in with a 6-digit code sent by email (no password) to find your boards on every device.
 - Works on phone, tablet and computer, in the browser. Can be installed as an app (PWA) on Android, iPhone and computer.
 - Privacy: boards are only visible to people who have the link. Data is stored in the European Union. Privacy policy: https://notecork.com/privacy/
 
-## What people use it for
+## Templates
 
 - Wedding guestbook: Guests leave a note, their photos and videos
-- Birthday: Messages, photos and videos to celebrate someone
-- New baby: Photos, videos and sweet notes for the baby
-- Farewell or retirement: A note from everyone for a colleague who is leaving
-- In memory of a loved one: Messages, photos and stories to honour them
-- Christening or communion: Wishes and family photos for the child
+- Guest photos: Every photo of the day in one place
+- Planning: Tasks to share with the wedding party and family
 - Hen or stag party: Photos, dares and memories of the party
-- Thank you, teacher: Notes from the kids for the end of the year
-- Family memories: Photos and videos from the whole family
-- Family holiday: Before, during and after the trip
-- Wedding: Plan everything together
-- Shopping list: Everyone at home adds what's missing, tick it off in store
-- Weekly meals: Menus and groceries to plan
-- Gift ideas: The family shares wish lists
-- Brainstorming: Find ideas together
-- Meeting review: What works, to improve, actions
-- Class trip: Ideas, practical info, decided
-- Blank board: Start from scratch
+- Engagement: Congratulations from your loved ones
+- Wedding anniversary: A memory board to celebrate your years together
 
 ## Main features
 
 - Free layout or columns (drag sticky notes between columns)
 - Photos (10 MB), any file (15 MB), YouTube and web links, free
-- Videos up to 3 minutes with Premium ($4.99 one time per board)
+- Guest videos up to 3 minutes with the Wedding plan ($14.99 or 14.99 EUR one time per guestbook, no subscription), guestbook kept forever
 - Reactions and comments on each sticky note
 - Settings for the owner: approve sticky notes before they appear, close the board, hide names
 - Report button: a reported sticky note is hidden after several reports
@@ -42,20 +30,20 @@
 
 ## FAQ
 
-### Is it really free?
-Yes. Creating a board, inviting people and adding notes and photos is free, with no account and no limit on the number of boards. Only videos need Premium ($4.99 one time per board).
+### Is it free?
+Yes. Creating the guestbook, inviting everyone and receiving messages and photos is free, with no limit. The Wedding plan ($14.99 one time, no subscription) adds guest videos and keeps your guestbook forever.
 
-### How do I find my board again?
-It is kept on this device and you can get its link by email. To find it on all your devices, sign in with a simple code sent by email, no password.
+### Do guests need to install an app?
+No. They scan the QR code or open the link and write straight in their browser, with no account.
 
-### Who can see my board?
-Only people who have the link. Boards are not listed publicly.
+### How do I print the QR code for the tables?
+In your guestbook, tap Share then QR code: you get a card ready to print and place on each table.
 
-### What files can I add?
-Photos (10 MB), any file (15 MB) and YouTube or web links, free and unlimited. Videos (up to 3 minutes, compressed automatically) are for Premium boards: $4.99 one time per board.
+### Who can see our guestbook?
+Only people who have the link or the QR code. It is not listed publicly, and you can approve each message before it appears.
 
-### Is it a Padlet alternative?
-Yes: NoteCork makes collaborative boards like Padlet, for free and without the 3-board limit.
+### Can we keep the guestbook as a keepsake?
+Yes. With the Wedding plan it is kept forever, and you can export it as a PDF at any time to print it or make an album.
 
 ## Guides
 
@@ -83,17 +71,20 @@ Yes: NoteCork makes collaborative boards like Padlet, for free and without the 3
 
 NoteCork : mur de post-it en ligne gratuit et sans compte, alternative à Padlet. https://notecork.com/fr/
 
-- Livre d'or de mariage : Les invités laissent un mot, leurs photos et leurs vidéos
+- Livre d'or du mariage : Les invités laissent un mot, leurs photos et leurs vidéos
+- Photos des invités : Toutes les photos de la journée au même endroit
+- Préparatifs : Les tâches à partager avec les témoins et la famille
+- EVJF ou EVG : Photos, défis et souvenirs de la fête
+- Fiançailles : Les félicitations des proches pour votre annonce
+- Anniversaire de mariage : Un mur de souvenirs pour fêter vos noces
 - Anniversaire : Messages, photos et vidéos pour fêter quelqu'un
 - Arrivée de bébé : Photos, vidéos et mots doux pour bébé
 - Départ ou retraite : Un mot de chacun pour un collègue qui s'en va
 - En souvenir d'un proche : Messages, photos et anecdotes pour lui rendre hommage
 - Baptême ou communion : Vœux et photos de la famille pour l'enfant
-- EVJF ou EVG : Photos, défis et souvenirs de la fête
 - Merci la maîtresse : Les mots des enfants pour la fin d'année
 - Souvenirs de famille : Photos et vidéos de toute la famille
 - Vacances en famille : Avant, pendant, après le voyage
-- Mariage : Tout organiser à plusieurs
 - Liste de courses : Toute la maison ajoute ce qu'il manque, on coche en magasin
 - Repas de la semaine : Menus et courses à prévoir
 - Idées cadeaux : La famille note ses envies
@@ -102,17 +93,17 @@ NoteCork : mur de post-it en ligne gratuit et sans compte, alternative à Padlet
 - Sortie de classe : Idées, infos pratiques, décidé
 - Mur vide : Partir de zéro
 
-### C'est vraiment gratuit ?
-Oui. Créer un mur, inviter les participants et ajouter des textes et des photos est gratuit, sans compte et sans limite de nombre de murs. Seules les vidéos demandent le Premium (4,99 € une seule fois par mur).
+### C'est gratuit ?
+Oui. Créer le livre d'or, inviter tout le monde et recevoir les messages et les photos est gratuit, sans limite. La formule Mariage (14,99 € une seule fois, sans abonnement) ajoute les vidéos des invités et garde votre livre d'or à vie.
 
-### Comment retrouver mon mur ?
-Il est gardé sur cet appareil et vous pouvez recevoir son lien par e-mail. Pour le retrouver sur tous vos appareils, connectez-vous avec un simple code reçu par e-mail, sans mot de passe.
+### Les invités doivent-ils installer une application ?
+Non. Ils scannent le QR code ou ouvrent le lien et écrivent directement dans leur navigateur, sans compte.
 
-### Qui peut voir mon mur ?
-Seules les personnes qui ont le lien. Le mur n'est pas listé publiquement.
+### Comment imprimer le QR code pour les tables ?
+Dans votre livre d'or, touchez Partager puis QR code : vous obtenez une carte prête à imprimer, à poser sur chaque table.
 
-### Quels fichiers peut-on ajouter ?
-Des photos (10 Mo), tous types de fichiers (15 Mo) et des liens YouTube ou web, gratuitement et sans limite. Les vidéos (jusqu'à 3 minutes, compressées automatiquement) sont réservées aux murs Premium : 4,99 € une seule fois par mur.
+### Qui peut voir notre livre d'or ?
+Seules les personnes qui ont le lien ou le QR code. Il n'est pas listé publiquement, et vous pouvez valider chaque message avant qu'il apparaisse.
 
-### Est-ce une alternative à Padlet ?
-Oui : NoteCork fait des murs collaboratifs comme Padlet, gratuitement et sans limite de 3 murs.
+### Peut-on garder le livre d'or en souvenir ?
+Oui. Avec la formule Mariage, il est gardé à vie, et vous pouvez l'exporter en PDF à tout moment pour l'imprimer ou en faire un album.
