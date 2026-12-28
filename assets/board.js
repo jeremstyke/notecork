@@ -12,7 +12,7 @@ const L = window.NC_I18N?.board || (EN ? {
   envoi: "Uploading...", poser: "Add to the board", vide2: "Write something or add a photo, a video or a file.",
   joint: "Attached: ", trop: "Too many sticky notes in a short time. Try again later.", plein: "This board is full (400 sticky notes).",
   suppr: "Delete this sticky note?", supprMur: "Delete this whole board for everyone? This cannot be undone.", supprimeMur: "Board deleted.",
-  diapo: "Slideshow", photos: "%s photos", maxPh: "10 photos max per sticky note", nSouv: "%s memories", nSouv1: "1 memory", vComp: "Compressing the video... %s%", vLong: "Video too long: 3 minutes max. Trim it or paste a YouTube link.", vMax: "This board already has 20 videos, the free limit. More videos with NoteCork Premium, coming soon.", vErr: "This video can't be compressed on this device. Try a shorter video (30 MB max) or paste a YouTube link.",
+  vComp: "Compressing the video... %s%", vLong: "Video too long: 3 minutes max. Trim it or paste a YouTube link.", vMax: "This board already has 20 videos, the free limit. More videos with NoteCork Premium, coming soon.", vErr: "This video can't be compressed on this device. Try a shorter video (30 MB max) or paste a YouTube link.",
   lien: "Link sent by email.", ytb: "YouTube video", ytb2: "Tap to watch", ouvrir: "Open the link", anon: "Anonymous",
   nouveaux: "%s new sticky note(s)", reponse: "Reply", vous: "You", exporte: "Export downloaded",
   r: ["Like", "Love", "Funny"],
@@ -27,7 +27,7 @@ const L = window.NC_I18N?.board || (EN ? {
   envoi: "Envoi en cours...", poser: "Poser sur le mur", vide2: "Écrivez un texte ou ajoutez une photo, une vidéo ou un fichier.",
   joint: "Joint : ", trop: "Trop de post-it en peu de temps. Réessayez plus tard.", plein: "Ce mur est plein (400 post-it).",
   suppr: "Supprimer ce post-it ?", supprMur: "Supprimer tout ce mur pour tout le monde ? C'est définitif.", supprimeMur: "Mur supprimé.",
-  diapo: "Diaporama", photos: "%s photos", maxPh: "10 photos maximum par post-it", nSouv: "%s souvenirs", nSouv1: "1 souvenir", vComp: "Compression de la vidéo... %s %", vLong: "Vidéo trop longue : 3 minutes maximum. Coupez-la ou collez un lien YouTube.", vMax: "Ce mur a déjà 20 vidéos, la limite gratuite. Plus de vidéos avec NoteCork Premium, bientôt.", vErr: "Impossible de compresser cette vidéo sur cet appareil. Essayez une vidéo plus courte (30 Mo max) ou collez un lien YouTube.",
+  vComp: "Compression de la vidéo... %s %", vLong: "Vidéo trop longue : 3 minutes maximum. Coupez-la ou collez un lien YouTube.", vMax: "Ce mur a déjà 20 vidéos, la limite gratuite. Plus de vidéos avec NoteCork Premium, bientôt.", vErr: "Impossible de compresser cette vidéo sur cet appareil. Essayez une vidéo plus courte (30 Mo max) ou collez un lien YouTube.",
   lien: "Lien envoyé par e-mail.", ytb: "Vidéo YouTube", ytb2: "Toucher pour regarder", ouvrir: "Ouvrir le lien", anon: "Anonyme",
   nouveaux: "%s nouveau(x) post-it", reponse: "Répondre", vous: "Vous", exporte: "Export téléchargé",
   r: ["J'aime", "J'adore", "Drôle"],
@@ -45,7 +45,6 @@ async function api(o) {
   if (!r.ok && !j.err) j.err = "http";
   return j;
 }
-{ const q = new URLSearchParams(location.search); if (q.get("premium")) { const p = lsGet("nc_premium_mur", null); window.NC_PAYE = 1; history.replaceState(null, "", location.pathname + (location.hash || (p?.id ? "#" + p.id + (p.admin ? "." + p.admin : "") : ""))); } } // retour du paiement Stripe
 { const m = new URLSearchParams(location.search).get("m"); if (m && !location.hash) history.replaceState(null, "", location.pathname + "#" + m); } // lien ouvert depuis l'appli Android
 const h = location.hash.replace(/^#/, "").split(".");
 const ID = (h[0] || "").toLowerCase();
@@ -63,23 +62,13 @@ function souvenir() {
   if (!window.ncSync) { window.ncSync = 1; window.NCC?.sync(); } // compte : garde ce mur dans la liste du compte
 }
 async function charger(force) {
-  if (enCours || d) return; if (!force && document.activeElement === $("titreTxt")) return; // pas de mise à jour pendant qu'on modifie le titre
-  enCours = true;
+  if (enCours || d) return; enCours = true;
   try {
     const j = await api({ action: "lire", id: ID, admin: ADMIN, maj: force ? "" : maj, force });
     if (j.same) return;
-    if (j.err === "introuvable") { $("titreTxt").textContent = L.introuvable; mur.innerHTML = `<div class="vide"><p>${esc(L.introuvable)}</p><a class="btn acc" href="../">${esc(L.accueil)}</a></div>`; $("outils").hidden = true; $("add").hidden = true; $("share").hidden = true; stop(); return; }
+    if (j.err === "introuvable") { $("titre").textContent = L.introuvable; mur.innerHTML = `<div class="vide"><p>${esc(L.introuvable)}</p><a class="btn acc" href="../">${esc(L.accueil)}</a></div>`; $("outils").hidden = true; $("add").hidden = true; $("share").hidden = true; stop(); return; }
     if (j.err) return;
     M = j.mur; maj = M.maj; if (!M.admin) ADMIN = "";
-    badgePremium();
-    { // 20 déc 2026 (Jeremy) : gratuit = 50 messages visibles + petite pub en bas du mur ; formule Mariage = illimité, sans pub
-      const pubOk = !M.premium; $("pubMur").hidden = !pubOk; document.body.classList.toggle("avecPub", pubOk);
-      const nc = +j.caches || 0; $("limBar").hidden = !(nc > 0 && ADMIN && !M.premium);
-      if (nc > 0) $("limTxt").textContent = $("limTxt").dataset.t.replace("%s", nc);
-    }
-    iconeEtNom(); themeSouv(); if (!maVu) setTimeout(montrerMurApp, 4000);
-    if (window.NC_PAYE && !M.premium && !window.NC_PAYE_T) { toast(PR.dataset.merci); window.NC_PAYE_T = setInterval(() => { maj = ""; charger(true); }, 3000); setTimeout(() => clearInterval(window.NC_PAYE_T), 120000); }
-    if (window.NC_PAYE && M.premium) { window.NC_PAYE = 0; clearInterval(window.NC_PAYE_T); window.NCSTAT?.("premium_ok"); toast(PR.dataset.ok); }
     const avant = connus; connus = new Set(j.notes.map((n) => n.id));
     let neufs = 0; j.notes.forEach((n) => { if (avant && !avant.has(n.id)) { n.neuf = true; if (!cles[n.id]) neufs++; } });
     notes = j.notes; coms = j.coms;
@@ -90,10 +79,8 @@ async function charger(force) {
 }
 function afficher() {
   document.title = M.titre + " - NoteCork";
-  /* 19 déc 2026 : on ne réécrit pas le titre pendant que l'organisateur le modifie (sinon le curseur saute) */
-  if (document.activeElement !== $("titreTxt")) $("titreTxt").textContent = M.titre;
-  if ($("titreSous").textContent !== L.connect) $("titreSous").textContent = L.connect;
-  { const ce = M.admin ? "true" : "false"; if ($("titreTxt").contentEditable !== ce) $("titreTxt").contentEditable = ce; } // le réassigner remet le curseur au début sur iPhone
+  $("titre").innerHTML = esc(M.titre) + `<small>${esc(L.connect)}</small>`;
+  $("titre").contentEditable = M.admin ? "true" : "false";
   $("bandeFerme").hidden = !M.ferme;
   $("add").disabled = M.ferme && !M.admin;
   document.querySelectorAll(".admin").forEach((e) => (e.hidden = !M.admin));
@@ -108,15 +95,9 @@ function lien(t) {
   return [`<a class="fic${yt ? " yt" : ""}" href="${esc(u)}" target="_blank" rel="noopener nofollow ugc"><i>${yt ? "▶" : "🔗"}</i><span><b>${esc(yt ? L.ytb : dom)}</b>${esc(yt ? L.ytb2 : L.ouvrir)}</span></a>`, String(t).replace(u, "").trim()];
 }
 const taille = (o) => o < 1048576 ? Math.max(1, Math.round(o / 1024)) + (EN ? " KB" : " Ko") : (o / 1048576).toFixed(1).replace(".", EN ? "." : ",") + (EN ? " MB" : " Mo");
-const OKU = (u) => typeof u === "string" && /^https:\/\/txvrlvcxfnylnrpdrxtt\.supabase\.co\//.test(u);
-function photosDe(m) { // 19 déc 2026 (Jeremy) : plusieurs photos par post-it
-  if (!m || m.type !== "image") return [];
-  return [{ url: m.url, mini: OKU(m.mini) ? m.mini : m.url }].concat((Array.isArray(m.autres) ? m.autres : []).filter((a) => OKU(a?.url)).map((a) => ({ url: a.url, mini: OKU(a.mini) ? a.mini : a.url })));
-}
-function dateNote(n) { if (!n.at) return ""; const d = new Date(n.at); if (isNaN(d)) return ""; return d.toLocaleDateString(LG || "fr", { day: "numeric", month: "short", year: d.getFullYear() === new Date().getFullYear() ? undefined : "numeric" }); }
 function media(m) {
   if (!m || !/^https:\/\/txvrlvcxfnylnrpdrxtt\.supabase\.co\//.test(m.url)) return "";
-  if (m.type === "image") { const ph = photosDe(m), mi = ph[0].mini; return `<div class="ph"><img src="${esc(mi)}" data-full="${esc(ph[0].url)}" data-i="0" alt="" loading="lazy" data-grand="1">${ph.length > 1 ? `<span class="nbph">📷 ${ph.length}</span>` : ""}</div>`; } // 19 déc 2026 : miniature sur le mur, grande photo au toucher
+  if (m.type === "image") return `<img src="${esc(m.url)}" alt="" loading="lazy" data-grand="1">`;
   if (m.type === "video") return `<video src="${esc(m.url)}" controls playsinline preload="metadata"></video>`;
   return `<a class="fic" href="${esc(m.url)}" target="_blank" rel="noopener"><i>📎</i><span><b>${esc(m.nom)}</b>${esc(taille(m.taille || 0))}</span></a>`;
 }
@@ -125,8 +106,8 @@ function carte(n, libre, W, H) {
   const [l, txt] = lien(n.t), mine = mesRe[n.id] || {}, re = n.re || {}, nc = coms.filter((c) => c.n === n.id).length;
   const R = [["l", "👍"], ["h", "❤️"], ["r", "😂"]], mod = peutModifier(n);
   const pos = libre ? `left:${Math.max(0, Math.min(n.x * W, W - Math.min(innerWidth * 0.46, 220) - 6))}px;top:${n.y * H}px;transform:rotate(${n.r}deg)` : "";
-  return `<article class="n${n.neuf ? " neuf" : ""}${n.ok ? "" : " attente"}${mod && !(M.ferme && !M.admin) ? " mv" : ""}" data-id="${n.id}" style="background:${COUL[n.c] || COUL[0]};--c:${COUL[n.c] || COUL[0]};${pos}">
-${media(n.media)}${l}<p${mod ? ' contenteditable="true" spellcheck="false"' : ""}>${esc(txt)}</p><small>${n.ok ? "" : esc(L.attenteN) + " · "}${esc([n.a || (M.anon ? L.anon : ""), dateNote(n)].filter(Boolean).join(", "))}</small>
+  return `<article class="n${n.neuf ? " neuf" : ""}${n.ok ? "" : " attente"}${mod && !(M.ferme && !M.admin) ? " mv" : ""}" data-id="${n.id}" style="background:${COUL[n.c] || COUL[0]};${pos}">
+${media(n.media)}${l}<p${mod ? ' contenteditable="true" spellcheck="false"' : ""}>${esc(txt)}</p><small>${n.ok ? "" : esc(L.attenteN) + " · "}${esc(n.a || (M.anon ? L.anon : ""))}</small>
 <div class="act">${R.map(([k, e], i) => `<button type="button" data-k="${k}" class="${mine[k] ? "on" : ""}" aria-label="${esc(L.r[i])}">${e}${re[k] || ""}</button>`).join("")}<button type="button" data-k="c" aria-label="${esc(L.coms)}">💬${nc || ""}</button>${mod ? `<button type="button" data-k="x" class="x" aria-label="✕">✕</button>` : ""}</div></article>`;
 }
 /* 19 déc 2026 (Jeremy) : vrai mode liste de courses, avec cases à cocher, partagé en direct */
@@ -150,7 +131,7 @@ function dessiner() {
   if (!notes.length && libre) { mur.innerHTML = `<div class="vide">${esc(L.vide)}</div>`; }
   else if (libre) { const W = mur.clientWidth, H = mur.clientHeight; mur.innerHTML = notes.map((n) => carte(n, true, W, H)).join(""); }
   else mur.innerHTML = M.cols.map((c, i) => { const ls = notes.filter((n) => Math.min(n.col, M.cols.length - 1) === i); return `<section class="col" data-col="${i}"><h3><span>${esc(c)}</span><span>${ls.length}</span></h3>${ls.map((n) => carte(n, false)).join("")}</section>`; }).join("");
-  notes.forEach((n) => delete n.neuf); couverture();
+  notes.forEach((n) => delete n.neuf);
   /* 19 déc 2026 (Jeremy) : demande de don seulement au créateur du mur, à partir de 20 post-it, fermable pour toujours */
   const att = notes.filter((n) => !n.ok).length;
   $("bValider").hidden = !M.admin || !att; $("bValider").textContent = L.valider + " (" + att + ")";
@@ -184,7 +165,7 @@ mur.addEventListener("click", async (e) => {
 });
 /* clics sur les post-it */
 mur.addEventListener("click", async (e) => {
-  const img = e.target.closest("img[data-grand]"); if (img) { const n = notes.find((o) => o.id === +img.closest(".n")?.dataset.id); gal = n ? photosDe(n.media).map((p) => p.url) : [img.dataset.full || img.src]; galI = 0; montrerGal(); $("grand").showModal(); return; }
+  const img = e.target.closest("img[data-grand]"); if (img) { $("grandImg").src = img.src; $("grand").showModal(); return; }
   const b = e.target.closest(".act button"); if (!b) return;
   const id = +b.closest(".n").dataset.id, n = notes.find((o) => o.id === id), k = b.dataset.k;
   if (k === "c") { ouvrirCom(id); return; }
@@ -247,23 +228,14 @@ $("zMoins").onclick = () => { zoom = Math.max(0.5, +(zoom - 0.15).toFixed(2)); d
 $("zPlus").onclick = () => { zoom = Math.min(1.5, +(zoom + 0.15).toFixed(2)); dessiner(); };
 document.querySelectorAll("dialog").forEach((g) => g.addEventListener("click", (e) => { if (e.target === g || e.target.closest("[data-close]")) g.close(); }));
 let tTitre = null;
-function sauverTitre() {
-  clearTimeout(tTitre); const t = $("titreTxt").textContent.replace(/\s+/g, " ").trim().slice(0, 80);
-  if (!t) { $("titreTxt").textContent = M.titre; return; }
-  if (t === M.titre) return;
-  M.titre = t; document.title = t + " - NoteCork";
-  api({ action: "reglages", id: ID, admin: ADMIN, set: { titre: t } }).then(() => { const ms = lsGet("nc_murs", {}); if (ms[ID]) { ms[ID].titre = t; lsSet("nc_murs", ms); } });
-}
-// enregistré quand on valide (Entrée) ou qu'on quitte le titre, pas pendant la frappe
-$("titreTxt").addEventListener("blur", sauverTitre);
-$("titreTxt").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
-$("titreTxt").addEventListener("paste", (e) => { e.preventDefault(); document.execCommand("insertText", false, (e.clipboardData?.getData("text/plain") || "").replace(/\s+/g, " ")); });
+$("titre").addEventListener("input", () => { clearTimeout(tTitre); tTitre = setTimeout(() => api({ action: "reglages", id: ID, admin: ADMIN, set: { titre: $("titre").firstChild?.textContent || "" } }), 800); });
+$("titre").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
 /* ajouter */
 function drawCouls() { $("couls").innerHTML = COUL.map((c, i) => `<button type="button" data-i="${i}" class="${i === choix ? "on" : ""}" style="background:${c}" aria-label="${i + 1}"></button>`).join(""); }
 $("couls").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { choix = +b.dataset.i; drawCouls(); } });
 /* 19 déc 2026 (Jeremy) : vidéos compressées dans le téléphone avant l'envoi (720p), 3 minutes max, 20 vidéos max par mur */
 const MB_URL = new URL("mediabunny.min.mjs", document.currentScript?.src || location.href).href;
-const VMIN = 180, VMAX_MUR = 400, VCIBLE = 27e6;
+const VMIN = 180, VMAX_MUR = 20, VCIBLE = 27e6;
 let compression = false;
 async function compresser(f) {
   const MB = await import(MB_URL);
@@ -287,14 +259,8 @@ async function compresser(f) {
 [["fCam", "image"], ["fImg", "image"], ["fVid", "video"], ["fDoc", "fichier"]].forEach(([i, t]) => $(i).addEventListener("change", async (e) => {
   const f = e.target.files[0]; if (!f) return;
   const type = t === "fichier" && /^image\//.test(f.type) ? "image" : t === "fichier" && /^video\//.test(f.type) ? "video" : t;
-  if (type === "image") { // 19 déc 2026 : plusieurs photos (10 max), on peut en ajouter en plusieurs fois
-    const fs = [...(pj?.type === "image" ? pj.fs : []), ...[...e.target.files].filter((x) => /^image\//.test(x.type) || t === "image")];
-    pj = { f: fs[0], fs: fs.slice(0, 10), type: "image" }; e.target.value = "";
-    $("apercu").textContent = pj.fs.length > 1 ? L.joint + L.photos.replace("%s", pj.fs.length) + (fs.length > 10 ? " (" + L.maxPh + ")" : "") : L.joint + f.name + " (" + taille(f.size) + ")"; return;
-  }
   if (type !== "video") { pj = { f, type }; $("apercu").textContent = L.joint + f.name + " (" + taille(f.size) + ")"; return; }
   pj = null;
-  if (!M.premium) { e.target.value = ""; $("dlgAdd").close(); ouvrirPremium("fichier_video"); return; }
   if (notes.filter((n) => n.m?.type === "video" || n.media?.type === "video").length >= VMAX_MUR) { e.target.value = ""; $("apercu").textContent = L.vMax; window.NCSTAT?.("video_limite"); return; }
   compression = true; $("poser").disabled = true; $("apercu").textContent = L.vComp.replace("%s", 0);
   try {
@@ -311,7 +277,7 @@ $("nom").value = lsGet("nc_nom", "");
 $("add").onclick = () => {
   pj = null; $("apercu").textContent = ""; $("txt").value = ""; ["fCam", "fImg", "fVid", "fDoc"].forEach((i) => ($(i).value = ""));
   $("choixCol").hidden = vue !== "cols"; $("selCol").innerHTML = M.cols.map((c, i) => `<option value="${i}">${esc(c)}</option>`).join("");
-  drawCouls(); $("poser").disabled = false; $("poser").textContent = $("poser").dataset.t || L.poser; $("dlgAdd").showModal(); $("txt").focus();
+  drawCouls(); $("poser").disabled = false; $("poser").textContent = L.poser; $("dlgAdd").showModal(); $("txt").focus();
 };
 async function reduire(f) { // photo plus légère avant l'envoi (1600 px, JPEG)
   if (!/^image\/(jpeg|png|webp|heic|heif)/.test(f.type) || f.size < 600000) return f;
@@ -323,21 +289,6 @@ async function reduire(f) { // photo plus légère avant l'envoi (1600 px, JPEG)
     return b ? new File([b], f.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : f;
   } catch { return f; }
 }
-async function miniature(f) { // 19 déc 2026 : petite image (480 px) affichée sur le mur, pour économiser la bande passante
-  try {
-    const bm = await createImageBitmap(f), s = Math.min(1, 480 / Math.max(bm.width, bm.height));
-    const c = document.createElement("canvas"); c.width = Math.round(bm.width * s); c.height = Math.round(bm.height * s);
-    c.getContext("2d").drawImage(bm, 0, 0, c.width, c.height);
-    const b = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.72));
-    return b ? new File([b], "mini.jpg", { type: "image/jpeg" }) : null;
-  } catch { return null; }
-}
-async function envoyerFichier(f, type) {
-  const u = await api({ action: "upload", id: ID, admin: ADMIN, type, nom: f.name, taille: f.size });
-  if (u.err) return u;
-  const r = await fetch(u.signed, { method: "PUT", headers: { "Content-Type": f.type || "application/octet-stream", "x-upsert": "false" }, body: f });
-  return r.ok ? u : { err: "envoi" };
-}
 const MAXMO = { image: 10, video: 30, fichier: 15 };
 $("poser").onclick = async () => {
   const t = $("txt").value.trim(), a = $("nom").value.trim(); lsSet("nc_nom", a);
@@ -348,23 +299,11 @@ $("poser").onclick = async () => {
     if (pj) {
       const f = pj.type === "image" ? await reduire(pj.f) : pj.f;
       if (f.size > MAXMO[pj.type] * 1048576) throw new Error(L.lourd.replace("%s", MAXMO[pj.type]));
-      let mini = null;
-      if (pj.type === "image") { const mf = await miniature(f); if (mf && mf.size < f.size * 0.8) { const um = await envoyerFichier(mf, "image"); if (!um.err) mini = um.path; } }
       const u = await api({ action: "upload", id: ID, admin: ADMIN, type: pj.type, nom: f.name, taille: f.size });
-      if (u.err === "premium") { $("poser").disabled = false; $("poser").textContent = $("poser").dataset.t || L.poser; $("dlgAdd").close(); ouvrirPremium("serveur"); return; }
       if (u.err) throw new Error(u.err === "lourd" ? L.lourd.replace("%s", u.max) : L.err);
       const r = await fetch(u.signed, { method: "PUT", headers: { "Content-Type": f.type || "application/octet-stream", "x-upsert": "false" }, body: f });
       if (!r.ok) throw new Error(L.err);
-      media = { path: u.path, type: pj.type, nom: f.name, taille: f.size, mini };
-      if (pj.type === "image" && pj.fs?.length > 1) {
-        media.autres = [];
-        for (const [i, of] of pj.fs.slice(1).entries()) {
-          $("poser").textContent = L.envoi + " " + (i + 2) + "/" + pj.fs.length;
-          const g = await reduire(of); if (g.size > MAXMO.image * 1048576) continue;
-          let gm = null; const mf2 = await miniature(g); if (mf2 && mf2.size < g.size * 0.8) { const um = await envoyerFichier(mf2, "image"); if (!um.err) gm = um.path; }
-          const ug = await envoyerFichier(g, "image"); if (!ug.err) media.autres.push({ path: ug.path, mini: gm });
-        }
-      }
+      media = { path: u.path, type: pj.type, nom: f.name, taille: f.size };
     }
     const k = notes.length; let x = (k % 2) * 0.48 + 0.02 + Math.random() * 0.03, y = Math.min(0.02 + Math.floor(k / 2) * 0.17, 0.85);
     if (vue === "libre" && k) { let bas = 0; mur.querySelectorAll(".n").forEach((e) => (bas = Math.max(bas, e.offsetTop + e.offsetHeight))); y = Math.min((bas + 24) / mur.clientHeight, 0.85); x = 0.05 + Math.random() * 0.4; }
@@ -372,8 +311,8 @@ $("poser").onclick = async () => {
     const j = await api({ action: "ajouter", moi: window.ncEndpoint, id: ID, admin: ADMIN, t, a, c: choix, col: +$("selCol").value || 0, x, y, r: Math.round(Math.random() * 6 - 3), media });
     if (j.err) throw new Error(j.err === "trop" ? L.trop : j.err === "plein" ? L.plein : j.err === "ferme" ? L.ferme : L.err);
     cles[j.id] = j.cle; lsSet("nc_cles", cles);
-    $("dlgAdd").close(); toast(j.cache ? $("pubMur").dataset.ok : j.ok ? L.ajout : L.attente); maj = ""; await charger(true);
-  } catch (err) { $("apercu").textContent = err.message || L.err; $("poser").disabled = false; $("poser").textContent = $("poser").dataset.t || L.poser; }
+    $("dlgAdd").close(); toast(j.ok ? L.ajout : L.attente); maj = ""; await charger(true);
+  } catch (err) { $("apercu").textContent = err.message || L.err; $("poser").disabled = false; $("poser").textContent = L.poser; }
 };
 /* commentaires */
 function ouvrirCom(id) {
@@ -395,90 +334,23 @@ $("share").onclick = () => { window.NCSTAT?.("partager"); $("url").value = lienP
 function copier(inp, b) { navigator.clipboard?.writeText($(inp).value).then(() => { b.textContent = L.copie; }, () => { $(inp).select(); }); }
 $("copier").onclick = (e) => { window.NCSTAT?.("copier_lien"); copier("url", e.target); };
 $("copierAdmin").onclick = (e) => copier("urlAdmin", e.target);
-/* 19 déc 2026 (Jeremy) : sur l'écran d'accueil, chaque mur a son icône (selon le type) et un nom court qui tient sous l'icône */
-const ICO_EN = { guestbook: "livredor", birthday: "anniv", baby: "bebe", farewell: "depart", tribute: "hommage", christening: "bapteme", hen: "evjf", teacher: "maitresse", memories: "souvenirs", holiday: "vacances", wedding: "mariage", shopping: "courses", meals: "repas", gifts: "cadeaux", retro: "reunion", trip: "sortie", blank: "vide" };
-const ICO_OK = /^(livredor|anniv|bebe|depart|hommage|bapteme|evjf|maitresse|souvenirs|vacances|mariage|courses|repas|cadeaux|brain|reunion|sortie|vide)$/;
-function nomCourt(t) {
-  t = t.replace(/[!?.…]+/g, "").replace(/\s+/g, " ").trim(); if (t.length <= 13) return t;
-  const w = t.split(" "), caps = w.slice(1).filter((x) => /^[A-ZÀ-Ý]/.test(x));
-  if (caps.length) { const s = caps.join(caps.length === 2 ? " & " : " "); if (s.length <= 12) return s; if (caps[0].length <= 12) return caps[0]; }
-  const stop = /^(de|du|des|la|le|les|mon|ma|mes|notre|nos|pour|et|à|a|au|aux|un|une|the|of|for|my|our|and|el|los|las|der|die|das|il|lo|o|os|as)$/i;
-  let r = ""; for (const x of w.filter((x) => !stop.test(x) && !/^[dlj][’']/i.test(x)).reverse()) { const n = r ? x + " " + r : x; if (n.length > 12) break; r = n; } // les derniers mots sont souvent les plus parlants
-  r = r || t.slice(0, 12); return r.charAt(0).toUpperCase() + r.slice(1);
-}
-function iconeEtNom() {
-  const mt = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (mt) mt.content = nomCourt(M.titre);
-  const m = M.modele || (lsGet("nc_murs", {})[ID] || {}).modele || "", k = ICO_EN[m] || m;
-  const l = document.querySelector('link[rel="apple-touch-icon"]');
-  if (l && ICO_OK.test(k)) l.href = new URL("icons/m/" + k + "-180.png", MB_URL).href;
-}
-/* 19 déc 2026 (Jeremy) : une appli par mur. Proposer d'ajouter CE mur à l'écran d'accueil (icône au nom du mur). */
-let maEv = null, maVu = false;
-addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); maEv = e; montrerMurApp(); });
-const maCle = () => "nc_murapp_" + ID;
-function montrerMurApp() {
-  if (maVu || !M?.titre || matchMedia("(display-mode: standalone)").matches || lsGet(maCle(), 0)) return;
-  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) && !window.MSStream;
-  if (!maEv && !ios) return;
-  maVu = true; const d = $("murApp");
-  $("maT").textContent = d.dataset.t.replace("%s", M.titre.length > 40 ? M.titre.slice(0, 39) + "…" : M.titre);
-  if (ios) { $("maS").textContent = d.dataset.ios; $("maBtn").hidden = true; }
-  d.hidden = false; window.NCSTAT?.("murapp_vu", ios ? "ios" : "android");
-}
-$("maBtn").onclick = async () => { if (!maEv) return; window.NCSTAT?.("murapp_clic"); $("murApp").hidden = true; maEv.prompt(); const r = await maEv.userChoice.catch(() => null); if (r?.outcome === "accepted") { window.NCSTAT?.("murapp_ok"); lsSet(maCle(), 1); } maEv = null; };
-$("maX").onclick = () => { $("murApp").hidden = true; lsSet(maCle(), 1); window.NCSTAT?.("murapp_ferme"); };
-/* 19 déc 2026 (Jeremy) : Premium 4,99 € par mur (vidéos, mur gardé à vie), payé par lien Stripe */
-const PR = $("dlgPremium");
-function ouvrirPremium(src) { window.NCSTAT?.("premium_ouvrir", src); PR.showModal(); }
-$("prPayer").onclick = () => { window.NCSTAT?.("premium_payer"); lsSet("nc_premium_mur", { id: ID, admin: ADMIN, t: Date.now() }); location.href = PR.dataset.pay + "?client_reference_id=" + encodeURIComponent(ID); };
-$("limBtn").onclick = () => ouvrirPremium("caches");
-$("pubX").onclick = () => ouvrirPremium("pub");
-if ($("pubLien").tagName === "BUTTON") $("pubLien").onclick = () => ouvrirPremium("pub_lien"); else $("pubLien").addEventListener("click", () => window.NCSTAT?.("pub_clic"));
-$("fVid").addEventListener("click", (e) => { if (!M.premium) { e.preventDefault(); $("dlgAdd").close(); ouvrirPremium("video"); } });
-function badgePremium() { let b = $("badgePr"); if (M.premium && !b) { b = document.createElement("span"); b.id = "badgePr"; b.className = "badgePr"; b.textContent = PR.dataset.ok; $("titreTxt").after(b); } }
 /* 19 déc 2026 (Jeremy) : QR code à imprimer (tables d'un mariage, d'une fête...) */
 const QR_URL = new URL("qrcode.mjs", document.currentScript?.src || location.href).href;
 let qrPng = "";
-const SOUV = /^(livredor|guestbook|anniv|birthday|bebe|baby|depart|farewell|hommage|tribute|bapteme|christening|evjf|hen|maitresse|teacher|souvenirs|memories|vacances|holiday|mariage|wedding)$/;
-async function carteQr() { // 20 déc 2026 (Jeremy) : carte à poser sur les tables, style faire-part de mariage
+async function carteQr() {
   const { default: qrcode } = await import(QR_URL);
   const q = qrcode(0, "M"); q.addData(lienPub()); q.make();
-  const SERIF = '"Cormorant Garamond", Georgia, serif', SCRIPT = '"Pinyon Script", "Cormorant Garamond", cursive', SANS = 'Jost, Nunito, system-ui, sans-serif';
-  try { await Promise.all(["400 90px \"Pinyon Script\"", "600 100px \"Cormorant Garamond\"", "italic 500 40px \"Cormorant Garamond\"", "400 34px Jost"].map((f) => document.fonts.load(f))); } catch {}
-  const W = 1200, H = 1680, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
-  const d = $("dlgQr").dataset, titre = ($("titreTxt").textContent || "NoteCork").trim();
-  const OR = "#b08c50", ENCRE = "#22332c", SAUGE = "#7d9479";
-  // papier ivoire
-  x.fillStyle = "#fbf8f4"; x.fillRect(0, 0, W, H);
-  let r = 11; const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
-  for (let i = 0; i < 5000; i++) { x.fillStyle = rnd() < 0.5 ? "rgba(176,140,80,.05)" : "rgba(255,255,255,.5)"; x.fillRect(rnd() * W, rnd() * H, 2, 2); }
-  // double cadre doré
-  x.strokeStyle = OR; x.lineWidth = 3; x.strokeRect(60, 60, W - 120, H - 120); x.lineWidth = 1.5; x.strokeRect(80, 80, W - 160, H - 160);
-  // brins d'eucalyptus dans 2 coins
-  const brin = (bx, by, ang, k) => { x.save(); x.translate(bx, by); x.rotate(ang); x.scale(k, k);
-    x.strokeStyle = SAUGE; x.lineWidth = 3; x.beginPath(); x.moveTo(0, 0); x.bezierCurveTo(10, -90, -12, -190, 6, -300); x.stroke();
-    for (let j = 0; j < 10; j++) { const yy = -18 - j * 28, cote = j % 2 ? 1 : -1; x.save(); x.translate(cote * 16 + (j % 3) * 1.5, yy); x.rotate(cote * 0.5);
-      x.fillStyle = `rgba(125,148,121,${0.55 + (j % 3) * 0.15})`; x.beginPath(); x.ellipse(0, 0, 17 - j * 0.8, 10 - j * 0.4, 0, 0, 7); x.fill(); x.restore(); }
-    x.restore(); };
-  brin(150, 380, -0.55, 0.95); brin(W - 150, H - 330, 2.6, 0.95);
-  x.textAlign = "center"; x.textBaseline = "alphabetic";
-  const ligne = (t, y, font, max, lh) => { x.font = font; const mots = t.split(" "); let l = "", ys = y;
-    for (const m of mots) { const e = l ? l + " " + m : m; if (x.measureText(e).width > max && l) { x.fillText(l, W / 2, ys); l = m; ys += lh; } else l = e; } x.fillText(l, W / 2, ys); return ys; };
-  const nbl = (t, font, max) => { x.font = font; let l = "", k = 1; for (const m of t.split(" ")) { const e = l ? l + " " + m : m; if (x.measureText(e).width > max && l) { k++; l = m; } else l = e; } return k; };
-  // titre du livre d'or, puis l'invitation en écriture calligraphiée
-  x.fillStyle = ENCRE;
-  let y = ligne(titre, 300, `600 ${titre.length > 22 ? 78 : 96}px ${SERIF}`, W - 380, titre.length > 22 ? 84 : 100);
-  x.fillStyle = OR; x.fillRect(W / 2 - 70, y + 42, 140, 2); x.beginPath(); x.arc(W / 2, y + 43, 6, 0, 7); x.fill();
-  x.fillStyle = OR; y = ligne(d.h, y + 150, `400 82px ${SCRIPT}`, W - 300, 92);
-  // QR
-  const txt = d.p, hTxt = nbl(txt, `italic 500 40px ${SERIF}`, W - 360) * 52, bas = H - 230;
-  const place = Math.max(420, Math.min(640, bas - hTxt - 70 - (y + 60)));
-  const n = q.getModuleCount(), cell = Math.floor(place / (n + 4)), tot = cell * (n + 4), ox = Math.round((W - tot) / 2), oy = Math.round(y + 60);
-  x.fillStyle = "#fff"; x.fillRect(ox - 4, oy - 4, tot + 8, tot + 8); x.strokeStyle = OR; x.lineWidth = 1.5; x.strokeRect(ox - 16, oy - 16, tot + 32, tot + 32);
-  x.fillStyle = ENCRE; x.beginPath(); for (let i = 0; i < n; i++) for (let k = 0; k < n; k++) if (q.isDark(i, k)) x.rect(ox + (k + 2) * cell, oy + (i + 2) * cell, cell, cell); x.fill();
-  x.fillStyle = "#3d4d46"; ligne(txt, oy + tot + 90, `italic 500 40px ${SERIF}`, W - 360, 52);
-  // pied
-  x.fillStyle = "#6c7a73"; x.font = `400 28px ${SANS}`; x.fillText(d.bas + "  -  notecork.com", W / 2, H - 130);
+  const W = 1200, H = 1650, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  x.fillStyle = "#c99a62"; x.fillRect(0, 0, W, H); x.fillStyle = "#fff8d6"; x.fillRect(60, 60, W - 120, H - 120);
+  x.fillStyle = "#1f2a26"; x.textAlign = "center";
+  const ligne = (t, y, px, w) => { x.font = `${w} ${px}px system-ui, -apple-system, Segoe UI, sans-serif`; const mots = t.split(" "); let l = "", ys = y;
+    for (const m of mots) { const e = l ? l + " " + m : m; if (x.measureText(e).width > W - 220 && l) { x.fillText(l, W / 2, ys); l = m; ys += px * 1.25; } else l = e; } x.fillText(l, W / 2, ys); return ys; };
+  const d = $("dlgQr").dataset, titre = ($("titre").firstChild?.textContent || "NoteCork").trim();
+  let y = ligne(titre, 200, 78, "800"); y = ligne(d.h, y + 110, 56, "700");
+  const n = q.getModuleCount(), taille = 760, cell = Math.floor(taille / (n + 4)), tot = cell * (n + 4), ox = Math.round((W - tot) / 2), oy = Math.round(y + 50);
+  x.fillStyle = "#fff"; x.fillRect(ox, oy, tot, tot); x.fillStyle = "#1f2a26";
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect(ox + (k + 2) * cell, oy + (r + 2) * cell, cell, cell);
+  y = ligne(d.p, oy + tot + 90, 40, "500"); x.fillStyle = "#6b5a3e"; ligne("notecork.com", H - 110, 34, "700");
   qrPng = c.toDataURL("image/png"); $("qrImg").src = qrPng;
 }
 $("qrOuvrir").onclick = async () => { window.NCSTAT?.("qr_ouvrir"); $("dlgShare").close(); $("dlgQr").showModal(); try { await carteQr(); } catch { toast(L.err); } };
@@ -489,7 +361,7 @@ $("qrPrint").onclick = () => { if (!qrPng) return; window.NCSTAT?.("qr_print"); 
 if (navigator.share) $("reseaux").querySelector('[data-r="natif"]').hidden = false;
 $("reseaux").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
-  const r = b.dataset.r, u = lienPub(), titre = ($("titreTxt").textContent || "NoteCork").trim();
+  const r = b.dataset.r, u = lienPub(), titre = ($("titre").firstChild?.textContent || "NoteCork").trim();
   const msg = $("reseaux").dataset.msg.replace("{titre}", titre), tout = msg + " " + u, E = encodeURIComponent;
   const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   window.NCSTAT?.("partager_" + r);
@@ -540,50 +412,5 @@ const boucle = () => { tim = setTimeout(async () => { if (!document.hidden) awai
 function stop() { clearTimeout(tim); }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) charger(false); });
 const ro = new ResizeObserver(() => { if (M && vue === "libre" && !d) dessiner(); }); ro.observe(mur);
-let gal = [], galI = 0;
-function montrerGal() { $("grandImg").src = gal[galI]; $("grandPos").textContent = gal.length > 1 ? (galI + 1) + " / " + gal.length : ""; $("grandPrec").hidden = $("grandSuiv").hidden = gal.length < 2; }
-$("grandPrec").onclick = (e) => { e.stopPropagation(); galI = (galI - 1 + gal.length) % gal.length; montrerGal(); };
-$("grandSuiv").onclick = (e) => { e.stopPropagation(); galI = (galI + 1) % gal.length; montrerGal(); };
-$("grandImg").onclick = (e) => { if (gal.length < 2) return; e.stopPropagation(); galI = (galI + (e.offsetX < e.target.clientWidth / 3 ? -1 : 1) + gal.length) % gal.length; montrerGal(); };
-/* 19 déc 2026 (Jeremy) : style « souvenirs » (polaroïds, cartes, couverture, diaporama) pour les murs de souvenirs */
-const TONS = { mariage: "rose", wedding: "rose", livredor: "rose", guestbook: "rose", evjf: "rose", hen: "rose", bebe: "ciel", baby: "ciel", bapteme: "ciel", christening: "ciel", hommage: "nuit", tribute: "nuit" };
-function modeleMur() { return M.modele || (lsGet("nc_murs", {})[ID] || {}).modele || ""; }
-function estSouv() { return SOUV.test(modeleMur()); }
-function themeSouv() {
-  const s = estSouv(); document.body.classList.toggle("souv", s);
-  document.body.dataset.ton = s ? TONS[modeleMur()] || "creme" : "";
-  $("bDiapo").hidden = !s; $("bDiapo").textContent = "▶ " + L.diapo; couverture();
-}
-function couverture() {
-  const c = $("couv"); if (!c || !M) return;
-  const ok = notes.filter((n) => n.ok && n.id > 0), ph = ok.filter((n) => n.media?.type === "image" && /^https:\/\/txvrlvcxfnylnrpdrxtt\.supabase\.co\//.test(n.media.url)).sort((a, b) => a.id - b.id)[0];
-  if (!estSouv() || vue === "liste" || !ph) { c.hidden = true; return; }
-  c.hidden = false; c.style.backgroundImage = `url("${ph.media.url.replace(/"/g, "")}")`;
-  $("couvT").textContent = M.titre || ""; $("couvN").textContent = ok.length === 1 ? L.nSouv1 : L.nSouv.replace("%s", ok.length);
-}
-let dIdx = 0, dTimer = 0, dListe = [];
-function diapoAfficher() {
-  clearTimeout(dTimer); const n = dListe[dIdx], b = $("diapoCorps"); if (!n) return;
-  const [, txt] = lien(n.t), m = n.media, auteur = [n.a || (M.anon ? L.anon : ""), dateNote(n)].filter(Boolean).join(", ");
-  let h = "";
-  if (m?.type === "image") h = `<img src="${esc(n.pu || m.url)}" alt="">`;
-  else if (m?.type === "video") h = `<video src="${esc(m.url)}" autoplay playsinline controls></video>`;
-  h += txt || auteur ? `<div class="dc${m && m.type !== "fichier" ? "" : " seul"}">${txt ? `<p>${esc(txt)}</p>` : ""}${auteur ? `<small>${esc(auteur)}</small>` : ""}</div>` : "";
-  b.innerHTML = h; $("diapoPos").textContent = (dIdx + 1) + " / " + dListe.length;
-  const v = b.querySelector("video");
-  if (v) v.onended = () => diapoSuivant(1); else dTimer = setTimeout(() => diapoSuivant(1), m?.type === "image" ? 6000 : 7000);
-}
-function diapoSuivant(k) { dIdx = (dIdx + k + dListe.length) % dListe.length; diapoAfficher(); }
-$("bDiapo").addEventListener("click", () => {
-  dListe = notes.filter((n) => n.ok && n.id > 0 && (n.t || n.media)).sort((a, b) => a.id - b.id).flatMap((n) => { const ph = photosDe(n.media); return ph.length > 1 ? ph.map((p, i) => ({ ...n, pu: p.url, t: i ? "" : n.t, a: n.a })) : [n]; }); if (!dListe.length) return toast(L.vide);
-  dIdx = 0; const d = $("diapo"); d.showModal(); try { d.requestFullscreen?.(); } catch (e) {} diapoAfficher(); window.NCSTAT?.("diaporama");
-});
-$("diapo").addEventListener("click", (e) => {
-  if (e.target.closest("#diapoX")) { $("diapo").close(); return; }
-  if (e.target.closest("video")) return;
-  diapoSuivant(e.clientX < innerWidth / 3 ? -1 : 1);
-});
-$("diapo").addEventListener("close", () => { clearTimeout(dTimer); $("diapoCorps").innerHTML = ""; if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); });
-document.addEventListener("keydown", (e) => { if (!$("diapo").open) return; if (e.key === "ArrowRight") diapoSuivant(1); if (e.key === "ArrowLeft") diapoSuivant(-1); });
 if (!/^[a-z0-9]{6,12}$/.test(ID)) location.href = "../"; else { charger(true); boucle(); }
 }
