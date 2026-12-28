@@ -5,8 +5,8 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import webpush from "npm:web-push@3.6.7";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-const SITE = "https://notecork.com";
-const ORIGINS = ["https://jeremstyke.github.io", "https://notecork.com", "https://www.notecork.com", "http://localhost:8797"];
+const SITE = "https://jdjweb.app/notecork"; // 28 déc 2026 : NoteCork vit sur jdjweb.app/notecork/
+const ORIGINS = ["https://jdjweb.app", "https://jeremstyke.github.io", "https://notecork.com", "https://www.notecork.com", "http://localhost:8797"];
 const FROM = "NoteCork <notecork@cvlibre.com>"; // 19 déc 2026 : domaine cvlibre.com déjà validé chez Resend, en attendant notecork.com
 const MOI = "juryjeremy@gmail.com";
 const BUCKET = "nc-media";
