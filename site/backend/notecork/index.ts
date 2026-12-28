@@ -5,7 +5,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import webpush from "npm:web-push@3.6.7";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-const SITE = "https://jdjweb.app/notecork"; // 28 déc 2026 : NoteCork vit sur jdjweb.app/notecork/
+const SITE = "https://jdjweb.app/notecork"; // 28 déc 2026 : NoteCork vit sur jdjweb.app/notecork/ (redevenu un site de post-it le 28 déc 2026 au soir)
 const ORIGINS = ["https://jdjweb.app", "https://jeremstyke.github.io", "https://notecork.com", "https://www.notecork.com", "http://localhost:8797"];
 const FROM = "NoteCork <notecork@cvlibre.com>"; // 19 déc 2026 : domaine cvlibre.com déjà validé chez Resend, en attendant notecork.com
 const MOI = "juryjeremy@gmail.com";
@@ -63,23 +63,21 @@ async function listeMurs(email: string) {
   return ls.filter((l) => W.has(l.wall_id)).map((l) => { const w = W.get(l.wall_id)!; return { id: w.id, titre: w.titre, admin: l.admin ? w.admin : "", vu: new Date(l.vu).getTime() }; });
 }
 const TC: Record<string, { suj: string; h: string; p: string; pied: string }> = {
-  fr: { suj: "Votre code NoteCork : %s", h: "Votre code de connexion", p: "Tapez ce code sur NoteCork pour retrouver tous vos livres d'or. Il marche pendant 10 minutes.", pied: "Vous n'avez rien demandé ? Ignorez cet e-mail, personne ne pourra se connecter sans ce code." },
-  en: { suj: "Your NoteCork code: %s", h: "Your sign-in code", p: "Type this code on NoteCork to find all your guestbooks. It works for 10 minutes.", pied: "Didn't ask for this? Just ignore this email: nobody can sign in without this code." },
-  es: { suj: "Tu código NoteCork: %s", h: "Tu código de acceso", p: "Escribe este código en NoteCork para encontrar todos tus libros de firmas. Sirve durante 10 minutos.", pied: "¿No lo has pedido? Ignora este correo: nadie puede entrar sin este código." },
-  de: { suj: "Dein NoteCork-Code: %s", h: "Dein Anmeldecode", p: "Gib diesen Code bei NoteCork ein, um alle deine Gästebücher zu finden. Er gilt 10 Minuten.", pied: "Nicht angefordert? Ignoriere diese E-Mail: Ohne diesen Code kann sich niemand anmelden." },
-  it: { suj: "Il tuo codice NoteCork: %s", h: "Il tuo codice di accesso", p: "Inserisci questo codice su NoteCork per ritrovare tutti i tuoi guestbook. Vale 10 minuti.", pied: "Non l'hai chiesto? Ignora questa email: nessuno può accedere senza questo codice." },
-  pt: { suj: "Seu código NoteCork: %s", h: "Seu código de acesso", p: "Digite este código no NoteCork para encontrar todos os seus livros de mensagens. Ele vale por 10 minutos.", pied: "Não pediu? Ignore este e-mail: ninguém consegue entrar sem este código." },
+  fr: { suj: "Votre code NoteCork : %s", h: "Votre code de connexion", p: "Tapez ce code sur NoteCork pour retrouver tous vos murs. Il marche pendant 10 minutes.", pied: "Vous n'avez rien demandé ? Ignorez cet e-mail, personne ne pourra se connecter sans ce code." },
+  en: { suj: "Your NoteCork code: %s", h: "Your sign-in code", p: "Type this code on NoteCork to find all your boards. It works for 10 minutes.", pied: "Didn't ask for this? Just ignore this email: nobody can sign in without this code." },
+  es: { suj: "Tu código NoteCork: %s", h: "Tu código de acceso", p: "Escribe este código en NoteCork para encontrar todos tus muros. Sirve durante 10 minutos.", pied: "¿No lo has pedido? Ignora este correo: nadie puede entrar sin este código." },
+  de: { suj: "Dein NoteCork-Code: %s", h: "Dein Anmeldecode", p: "Gib diesen Code bei NoteCork ein, um alle deine Pinnwände zu finden. Er gilt 10 Minuten.", pied: "Nicht angefordert? Ignoriere diese E-Mail: Ohne diesen Code kann sich niemand anmelden." },
+  it: { suj: "Il tuo codice NoteCork: %s", h: "Il tuo codice di accesso", p: "Inserisci questo codice su NoteCork per ritrovare tutte le tue bacheche. Vale 10 minuti.", pied: "Non l'hai chiesto? Ignora questa email: nessuno può accedere senza questo codice." },
+  pt: { suj: "Seu código NoteCork: %s", h: "Seu código de acesso", p: "Digite este código no NoteCork para encontrar todos os seus murais. Ele vale por 10 minutos.", pied: "Não pediu? Ignore este e-mail: ninguém consegue entrar sem este código." },
 };
-// 20 déc 2026 (Jeremy) : e-mails au style mariage (ivoire, cadre doré, vert eucalyptus)
-const CADRE = (corps: string, pied: string) => `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#f3eee6;padding:30px 12px"><div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto">
-<p style="margin:0 0 18px;text-align:center;font:normal 30px Georgia,serif;color:#22332c">NoteCork</p>
-<div style="background:#ffffff;padding:8px;border:1px solid #e3d9c8"><div style="border:1px solid #b08c50;padding:30px 24px">${corps}</div></div>
-<p style="font-size:12px;color:#6c7a73;margin:18px 4px 0;line-height:1.5;text-align:center">${pied}</p></div></body></html>`;
 function mailCode(code: string, lang: string) {
   const L = TC[lang] || TC.en;
-  return [L.suj.replace("%s", code), CADRE(`<h1 style="font:normal 28px/1.2 Georgia,'Times New Roman',serif;color:#22332c;margin:0 0 10px;text-align:center">${L.h}</h1>
-<p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:#4c5b54;text-align:center">${L.p}</p>
-<p style="margin:0 auto;text-align:center;font:normal 38px/1 Georgia,serif;letter-spacing:12px;color:#22332c;background:#fbf8f4;border:1px solid #e3d9c8;padding:18px 0 18px 12px">${code}</p>`, L.pied)];
+  return [L.suj.replace("%s", code), `<!doctype html><html><body style="margin:0;background:#2f5d50;padding:28px 12px"><div style="font-family:Arial,sans-serif;max-width:460px;margin:0 auto">
+<p style="margin:0 0 14px;text-align:center;font:bold 26px Georgia,serif;color:#fff">NoteCork</p>
+<div style="background:#ffe066;color:#2a1d12;padding:26px 22px;border-radius:6px 6px 22px 6px;box-shadow:0 10px 24px rgba(0,0,0,.3)">
+<h1 style="font-size:20px;margin:0 0 10px">${L.h}</h1><p style="margin:0 0 18px;font-size:15px;line-height:1.5">${L.p}</p>
+<p style="margin:0;text-align:center;font:bold 40px/1 'Courier New',monospace;letter-spacing:10px;background:#fff8d6;border-radius:12px;padding:16px 0">${code}</p></div>
+<p style="font-size:12px;color:#d7e6df;margin:18px 4px 0;line-height:1.5;text-align:center">${L.pied}</p></div></body></html>`];
 }
 
 // Notifications (19 déc 2026) : sur Android et ordinateur, on peut être prévenu des nouveaux post-it et commentaires d'un mur.
@@ -131,85 +129,31 @@ async function mail(to: string, subject: string, html: string) {
   return r.ok;
 }
 const T: Record<string, { suj: string; h: string; p1: string; p2: string; b1: string; pied: string }> = {
-  fr: { suj: "Votre livre d'or NoteCork : « %s »", h: "Votre livre d'or est prêt", p1: "Le lien à partager avec vos invités (ou le QR code à imprimer depuis le livre d'or) :", p2: "Votre lien privé de gestion (valider, fermer, supprimer). Ne le partagez pas :", b1: "Ouvrir mon livre d'or", pied: "Vous recevez cet e-mail car vous avez créé un livre d'or sur NoteCork. Aucun autre e-mail ne vous sera envoyé." },
-  en: { suj: "Your NoteCork guestbook: “%s”", h: "Your guestbook is ready", p1: "The link to share with your guests (or print the QR code from the guestbook):", p2: "Your private admin link (approve, close, delete). Do not share it:", b1: "Open my guestbook", pied: "You get this email because you created a guestbook on NoteCork. We will not send you anything else." },
-  es: { suj: "Tu libro de firmas NoteCork: «%s»", h: "Tu libro de firmas está listo", p1: "El enlace para compartir con tus invitados (o imprime el código QR desde el libro):", p2: "Tu enlace privado de gestión (validar, cerrar, borrar). No lo compartas:", b1: "Abrir mi libro de firmas", pied: "Recibes este correo porque creaste un libro de firmas en NoteCork. No te enviaremos nada más." },
-  de: { suj: "Euer NoteCork-Gästebuch: „%s“", h: "Euer Gästebuch ist bereit", p1: "Der Link für eure Gäste (oder druckt den QR-Code im Gästebuch aus):", p2: "Euer privater Verwaltungslink (freigeben, schließen, löschen). Nicht teilen:", b1: "Gästebuch öffnen", pied: "Ihr erhaltet diese E-Mail, weil ihr ein Gästebuch auf NoteCork erstellt habt. Wir senden euch sonst nichts." },
-  it: { suj: "Il vostro guestbook NoteCork: «%s»", h: "Il vostro guestbook è pronto", p1: "Il link da condividere con gli invitati (o stampate il codice QR dal guestbook):", p2: "Il vostro link privato di gestione (approvare, chiudere, eliminare). Non condividetelo:", b1: "Apri il guestbook", pied: "Ricevete questa email perché avete creato un guestbook su NoteCork. Non vi invieremo altro." },
-  pt: { suj: "Seu livro de mensagens NoteCork: «%s»", h: "Seu livro de mensagens está pronto", p1: "O link para compartilhar com os convidados (ou imprima o QR code no livro):", p2: "Seu link privado de gestão (aprovar, fechar, apagar). Não compartilhe:", b1: "Abrir meu livro de mensagens", pied: "Você recebe este e-mail porque criou um livro de mensagens no NoteCork. Não enviaremos mais nada." },
+  fr: { suj: "Votre mur NoteCork : « %s »", h: "Votre mur est prêt", p1: "Lien à partager (tout le monde peut ajouter des post-it) :", p2: "Votre lien privé de gestion (valider, fermer, supprimer). Ne le partagez pas :", b1: "Ouvrir le mur", pied: "Vous recevez cet e-mail car vous avez créé un mur sur NoteCork. Aucun autre e-mail ne vous sera envoyé." },
+  en: { suj: "Your NoteCork board: “%s”", h: "Your board is ready", p1: "Link to share (anyone can add sticky notes):", p2: "Your private admin link (approve, close, delete). Do not share it:", b1: "Open the board", pied: "You get this email because you created a board on NoteCork. We will not send you anything else." },
+  es: { suj: "Tu muro NoteCork: «%s»", h: "Tu muro está listo", p1: "Enlace para compartir (todos pueden añadir notas):", p2: "Tu enlace privado de gestión (validar, cerrar, borrar). No lo compartas:", b1: "Abrir el muro", pied: "Recibes este correo porque creaste un muro en NoteCork. No te enviaremos nada más." },
+  de: { suj: "Deine NoteCork-Pinnwand: „%s“", h: "Deine Pinnwand ist bereit", p1: "Link zum Teilen (alle können Notizen hinzufügen):", p2: "Dein privater Verwaltungslink (freigeben, schließen, löschen). Nicht teilen:", b1: "Pinnwand öffnen", pied: "Du erhältst diese E-Mail, weil du eine Pinnwand auf NoteCork erstellt hast. Wir senden dir sonst nichts." },
+  it: { suj: "La tua bacheca NoteCork: «%s»", h: "La tua bacheca è pronta", p1: "Link da condividere (tutti possono aggiungere post-it):", p2: "Il tuo link privato di gestione (approvare, chiudere, eliminare). Non condividerlo:", b1: "Apri la bacheca", pied: "Ricevi questa email perché hai creato una bacheca su NoteCork. Non ti invieremo altro." },
+  pt: { suj: "Seu mural NoteCork: «%s»", h: "Seu mural está pronto", p1: "Link para compartilhar (todos podem adicionar post-its):", p2: "Seu link privado de gestão (aprovar, fechar, apagar). Não compartilhe:", b1: "Abrir o mural", pied: "Você recebe este e-mail porque criou um mural no NoteCork. Não enviaremos mais nada." },
 };
 async function mailLiens(w: { id: string; admin: string; titre: string; lang: string }, to: string) {
   const L = T[w.lang] || T.en, base = SITE + dirLg(lg(w.lang)) + "/board/#";
   const pub = base + w.id, adm = base + w.id + "." + w.admin;
-  const html = CADRE(`<h1 style="font:normal 28px/1.2 Georgia,'Times New Roman',serif;color:#22332c;margin:0 0 4px;text-align:center">${L.h}</h1>
-<p style="margin:0 0 22px;font:italic 19px Georgia,serif;color:#b08c50;text-align:center">${esc(w.titre)}</p>
-<p style="margin:0 0 6px;font-size:14px;color:#4c5b54">${L.p1}</p><p style="margin:0 0 18px;font-size:14px;word-break:break-all"><a href="${pub}" style="color:#22332c">${pub}</a></p>
-<p style="margin:0 0 6px;font-size:14px;color:#4c5b54">${L.p2}</p><p style="margin:0 0 24px;font-size:14px;word-break:break-all"><a href="${adm}" style="color:#22332c">${adm}</a></p>
-<p style="margin:0;text-align:center"><a href="${adm}" style="display:inline-block;background:#22332c;color:#fff;text-decoration:none;font-weight:bold;padding:14px 26px;border-radius:6px">${L.b1}</a></p>`, L.pied);
+  const html = `<!doctype html><html><body style="margin:0;background:#2f5d50;padding:28px 12px"><div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto">
+<p style="margin:0 0 14px;text-align:center;font:bold 26px Georgia,serif;color:#fff">NoteCork</p>
+<div style="background:#ffe066;color:#2a1d12;padding:26px 22px;border-radius:6px 6px 22px 6px;box-shadow:0 10px 24px rgba(0,0,0,.3)">
+<h1 style="font-size:20px;margin:0 0 4px">${L.h}</h1><p style="margin:0 0 18px;font-size:17px"><b>${esc(w.titre)}</b></p>
+<p style="margin:0 0 6px;font-size:14px">${L.p1}</p><p style="margin:0 0 18px;font-size:14px;word-break:break-all"><a href="${pub}" style="color:#2f5d50">${pub}</a></p>
+<p style="margin:0 0 6px;font-size:14px">${L.p2}</p><p style="margin:0 0 22px;font-size:14px;word-break:break-all"><a href="${adm}" style="color:#2f5d50">${adm}</a></p>
+<p style="margin:0;text-align:center"><a href="${adm}" style="display:inline-block;background:#2f5d50;color:#fff;text-decoration:none;font-weight:bold;padding:14px 22px;border-radius:10px">${L.b1}</a></p></div>
+<p style="font-size:12px;color:#d7e6df;margin:18px 4px 0;line-height:1.5;text-align:center">${L.pied}</p></div></body></html>`;
   return await mail(to, L.suj.replace("%s", w.titre), html);
 }
 
-const LIMITE_GRATUIT = 50; // 20 déc 2026 : messages visibles en gratuit
-const pub = (w: Record<string, unknown>, admin: boolean) => ({ id: w.id, titre: w.titre, mode: w.mode, cols: w.cols, moder: w.moder, ferme: w.ferme, anon: w.anon, lang: w.lang, maj: w.updated_at, premium: !!w.premium, modele: w.modele || "", admin });
+const pub = (w: Record<string, unknown>, admin: boolean) => ({ id: w.id, titre: w.titre, mode: w.mode, cols: w.cols, moder: w.moder, ferme: w.ferme, anon: w.anon, lang: w.lang, maj: w.updated_at, admin });
 const noteOut = (n: Record<string, unknown>, anon: boolean) => ({ id: n.id, t: n.t, a: anon ? "" : n.a, c: n.c, col: n.col, x: n.x, y: n.y, r: n.r, media: n.media, ok: n.ok, re: n.re, at: n.created_at });
 
-/* 19 déc 2026 (Jeremy) : NoteCork Premium, 4,99 € par mur, payé par lien Stripe (client_reference_id = id du mur).
-   Stripe prévient ici (webhook signé, secret dans tm_cfg 'nc_stripe_whsec') et le mur passe en Premium. */
-async function hmacHex(cle: string, msg: string) {
-  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(cle), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  return [...new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(msg)))].map((x) => x.toString(16).padStart(2, "0")).join("");
-}
-async function stripeWebhook(req: Request) {
-  const brut = await req.text(), sig = req.headers.get("stripe-signature") || "";
-  const t = /t=(\d+)/.exec(sig)?.[1], v1s = [...sig.matchAll(/v1=([0-9a-f]+)/g)].map((m) => m[1]);
-  const { data } = await sb.from("tm_cfg").select("v").eq("k", "nc_stripe_whsec").maybeSingle();
-  if (!t || !data?.v || Math.abs(Date.now() / 1000 - +t) > 600) return new Response("sig", { status: 400 });
-  const attendu = await hmacHex(data.v, t + "." + brut);
-  if (!v1s.includes(attendu)) return new Response("sig", { status: 400 });
-  const ev = JSON.parse(brut), o = ev?.data?.object || {};
-  if ((ev.type === "checkout.session.completed" && o.payment_status === "paid") || ev.type === "checkout.session.async_payment_succeeded") {
-    const id = String(o.client_reference_id || "");
-    if (o.metadata?.site === "notecork" && /^[a-z0-9]{6,12}$/.test(id)) {
-      const { data: w } = await sb.from("nc_walls").update({ premium: true, premium_at: new Date().toISOString(), premium_session: String(o.id || "").slice(0, 80) }).eq("id", id).select("id,titre").maybeSingle();
-      await mail(MOI, "NoteCork : 1 vente Premium 🎉", `<p>Mur ${esc(id)} (${esc(String(w?.titre || "introuvable"))}) passé en Premium.</p><p>Montant : ${(+o.amount_total || 0) / 100} ${esc(String(o.currency || "").toUpperCase())}</p>`);
-    }
-  }
-  return new Response("ok");
-}
-
-/* 19 déc 2026 (Jeremy) : une appli (PWA) par mur. La page du mur pointe vers ce manifeste :
-   l'icône porte le nom du mur et ouvre directement ce mur (avec le lien de gestion si c'est l'organisateur). */
-// icône par type de mur (assets/icons/m/<id>-192.png) et nom court qui tient sous l'icône
-const ICO_EN: Record<string, string> = { guestbook: "livredor", birthday: "anniv", baby: "bebe", farewell: "depart", tribute: "hommage", christening: "bapteme", hen: "evjf", teacher: "maitresse", memories: "souvenirs", holiday: "vacances", wedding: "mariage", shopping: "courses", meals: "repas", gifts: "cadeaux", retro: "reunion", trip: "sortie", blank: "vide" };
-const ICO_OK = new Set(["livredor", "anniv", "bebe", "depart", "hommage", "bapteme", "evjf", "maitresse", "souvenirs", "vacances", "mariage", "courses", "repas", "cadeaux", "brain", "reunion", "sortie", "vide"]);
-const iconeMur = (m: string) => { const k = ICO_EN[m] || m; return ICO_OK.has(k) ? k : ""; };
-function nomCourt(t: string) {
-  t = t.replace(/[!?.…]+/g, "").replace(/\s+/g, " ").trim(); if (t.length <= 13) return t;
-  const w = t.split(" "), caps = w.slice(1).filter((x) => /^[A-ZÀ-Ý]/.test(x));
-  if (caps.length) { const s = caps.join(caps.length === 2 ? " & " : " "); if (s.length <= 12) return s; if (caps[0].length <= 12) return caps[0]; }
-  const stop = /^(de|du|des|la|le|les|mon|ma|mes|notre|nos|pour|et|à|a|au|aux|un|une|the|of|for|my|our|and|el|los|las|der|die|das|il|lo|o|os|as)$/i;
-  let r = ""; for (const x of w.filter((x) => !stop.test(x) && !/^[dlj][’']/i.test(x)).reverse()) { const n = r ? x + " " + r : x; if (n.length > 12) break; r = n; } // les derniers mots sont souvent les plus parlants
-  r = r || t.slice(0, 12); return r.charAt(0).toUpperCase() + r.slice(1);
-}
-async function manifeste(req: Request, u: URL) {
-  const h = String(u.searchParams.get("manifest") || ""), [id, adm] = h.split(".");
-  const w = await mur(id); const l = lg(u.searchParams.get("lang"));
-  if (!w) return new Response("{}", { status: 404, headers: { ...cors(req), "Content-Type": "application/manifest+json" } });
-  const ok = estAdmin(w, adm), base = SITE + dirLg(l) + "/board/";
-  const titre = String(w.titre || "NoteCork"), ic = iconeMur(String(w.modele || ""));
-  const m = {
-    id: "/board/?w=" + w.id, name: titre + " | NoteCork", short_name: nomCourt(titre),
-    description: "NoteCork", lang: l, start_url: base + "?m=" + w.id + (ok ? "." + adm : "") + "&src=pwa_mur", scope: base,
-    display: "standalone", background_color: "#2f5d50", theme_color: "#2f5d50",
-    icons: ic ? [{ src: SITE + "/assets/icons/m/" + ic + "-192.png", sizes: "192x192", type: "image/png" }, { src: SITE + "/assets/icons/m/" + ic + "-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }]
-      : [{ src: SITE + "/assets/icons/icon-192.png", sizes: "192x192", type: "image/png" }, { src: SITE + "/assets/icons/icon-512.png", sizes: "512x512", type: "image/png" }, { src: SITE + "/assets/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }],
-  };
-  return new Response(JSON.stringify(m), { headers: { ...cors(req), "Access-Control-Allow-Origin": "*", "Content-Type": "application/manifest+json", "Cache-Control": "public, max-age=300" } });
-}
-
 Deno.serve(async (req) => {
-  if (req.method === "POST" && new URL(req.url).searchParams.get("stripe") === "1") return await stripeWebhook(req);
-  { const u = new URL(req.url); if (req.method === "GET" && u.searchParams.get("manifest")) return await manifeste(req, u); }
   const h = { ...cors(req), "Content-Type": "application/json" };
   if (req.method === "OPTIONS") return new Response(null, { headers: cors(req) });
   const out = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: h });
@@ -239,18 +183,14 @@ Deno.serve(async (req) => {
         if (!b.maj) await sb.from("nc_walls").update({ vues: (w.vues || 0) + 1 }).eq("id", w.id);
         let q = sb.from("nc_notes").select("*").eq("wall_id", w.id).lt("signal", 3).order("id");
         if (!adm) q = q.eq("ok", true);
-        let { data: notes } = await q;
-        // 20 déc 2026 (Jeremy) : en gratuit, seuls les 50 premiers messages validés sont visibles ; les suivants sont gardés mais cachés
-        let caches = 0;
-        if (!w.premium && notes) { let k = 0; notes = notes.filter((n) => { if (!n.ok) return true; k++; if (k > LIMITE_GRATUIT) { caches++; return false; } return true; }); }
+        const { data: notes } = await q;
         const { data: coms } = await sb.from("nc_comments").select("id,note_id,a,t,created_at").eq("wall_id", w.id).order("id");
-        return out({ caches, mur: pub(w, adm), notes: (notes || []).map((n) => noteOut(n, w.anon)), coms: (coms || []).map((c) => ({ id: c.id, n: c.note_id, a: w.anon ? "" : c.a, t: c.t })) });
+        return out({ mur: pub(w, adm), notes: (notes || []).map((n) => noteOut(n, w.anon)), coms: (coms || []).map((c) => ({ id: c.id, n: c.note_id, a: w.anon ? "" : c.a, t: c.t })) });
       }
       case "upload": {
         const w = await mur(b.id); if (!w) return out({ err: "introuvable" }, 404);
         if (w.ferme && !estAdmin(w, b.admin)) return out({ err: "ferme" }, 403);
         const type = TYPES[b.type] ? b.type : "fichier", taille = num(b.taille, 0, 1e9, 0);
-        if ((type === "video" || /\.(mp4|mov|m4v|webm|avi|mkv|3gp)$/i.test(ligne(b.nom, 120))) && !w.premium) return out({ err: "premium" }, 402); // vidéos : Premium seulement
         if (taille > TYPES[type] * 1048576) return out({ err: "lourd", max: TYPES[type] }, 413);
         const ext = (ligne(b.nom, 120).split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 6) || "bin";
         const path = `${w.id}/${jeton(16)}.${ext}`;
@@ -269,14 +209,7 @@ Deno.serve(async (req) => {
         let media = null;
         if (b.media && typeof b.media.path === "string" && b.media.path.startsWith(w.id + "/")) {
           const type = TYPES[b.media.type] ? b.media.type : "fichier";
-          if (type === "video" && !w.premium) return out({ err: "premium" }, 402);
           media = { type, url: sb.storage.from(BUCKET).getPublicUrl(b.media.path).data.publicUrl, nom: ligne(b.media.nom, 120), taille: num(b.media.taille, 0, 1e9, 0) };
-          if (type === "image" && typeof b.media.mini === "string" && b.media.mini.startsWith(w.id + "/")) (media as Record<string, unknown>).mini = sb.storage.from(BUCKET).getPublicUrl(b.media.mini).data.publicUrl; // 19 déc 2026 : miniature
-          if (type === "image" && Array.isArray(b.media.autres)) { // 19 déc 2026 : plusieurs photos par post-it (10 max)
-            const pu = (x: unknown) => typeof x === "string" && x.startsWith(w.id + "/") ? sb.storage.from(BUCKET).getPublicUrl(x).data.publicUrl : null;
-            const au = b.media.autres.slice(0, 9).map((x: Record<string, unknown>) => ({ url: pu(x?.path), mini: pu(x?.mini) })).filter((x: { url: string | null }) => x.url).map((x: { url: string; mini: string | null }) => x.mini ? x : { url: x.url });
-            if (au.length) (media as Record<string, unknown>).autres = au;
-          }
         }
         const t = court(b.t, 1000);
         if (!t && !media) return out({ err: "vide" }, 400);
@@ -285,7 +218,7 @@ Deno.serve(async (req) => {
         if (error) return out({ err: "db" }, 500);
         await touche(w.id);
         if (n.ok) enFond(notifier(w, "note", ligne(t, 100), b.moi));
-        return out({ id: data.id, cle: n.cle, ok: n.ok, cache: !w.premium && (count || 0) >= LIMITE_GRATUIT });
+        return out({ id: data.id, cle: n.cle, ok: n.ok });
       }
       case "bouger": case "modifier": case "suppr": {
         const w = await mur(b.id); if (!w) return out({ err: "introuvable" }, 404);
@@ -299,8 +232,8 @@ Deno.serve(async (req) => {
         else if (b.action === "modifier") await sb.from("nc_notes").update({ t: court(b.t, 1000) }).eq("id", n.id);
         else {
           const { data: m } = await sb.from("nc_notes").select("media").eq("id", n.id).maybeSingle();
-          const u = [m?.media?.url, m?.media?.mini, ...((Array.isArray(m?.media?.autres) ? m.media.autres : []).flatMap((x: Record<string, unknown>) => [x?.url, x?.mini]))].filter(Boolean).map((x) => String(x).split("/" + BUCKET + "/")[1]).filter(Boolean);
-          if (u.length) await sb.storage.from(BUCKET).remove(u);
+          const u = m?.media?.url ? String(m.media.url).split("/" + BUCKET + "/")[1] : "";
+          if (u) await sb.storage.from(BUCKET).remove([u]);
           await sb.from("nc_notes").delete().eq("id", n.id);
         }
         await touche(w.id);
